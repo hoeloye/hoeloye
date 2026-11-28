@@ -2,16 +2,22 @@
    One copy, loaded by the landing page and the Recomposition page, so a
    price can never be right in one place and stale in the other. */
 /* ── PAYMENTS & CURRENCY ──
-   Three products and the consult. Every one has both currencies again; the
-   WhatsApp fallback in pay() is back to being only a safety net, for if a
-   link is ever pulled. */
+   Three products and the consult. The WhatsApp fallback in pay() is carrying
+   mobility in Naira at the moment, because both of its Paystack pages are
+   404. Everything else has both currencies. */
 const WHATSAPP = 'https://wa.me/message/BFJYP7KFU3A4O1';
 const PAY_LINKS = {
   /* Recomposition */
   'program-recomp':   { ngn: 50000,  usd: 36,  stripe: 'https://buy.stripe.com/6oU3cvcwi0uu9eM2ur4ZG0i', paystack: 'https://paystack.shop/pay/dqhrc-4nct' },
   /* Stretching & Mobility */
-  'mobility':         { ngn: 25000,  usd: 18,  stripe: 'https://buy.stripe.com/9B6bJ10NAa54aiQ0mj4ZG08', paystack: 'https://paystack.shop/pay/dtbe7h14c8' },
-  'mobility-monthly': { ngn: 80000,  usd: 59,  stripe: 'https://buy.stripe.com/9B6aEX1REelk76E5GD4ZG0b', paystack: 'https://paystack.shop/pay/n-4gxj3803' },
+  /* Both Paystack pages for mobility answer 404, Page Not Found, as of
+     28 Nov 2026. Checked in a real browser, while Recomposition, Coaching and
+     the consult loaded fine from the same place, so it is these two pages and
+     not Paystack or the network. Their links are null until they are put back,
+     because the WhatsApp fallback is a conversation and a 404 is a lost sale.
+     Restore the urls here the moment the pages work again. */
+  'mobility':         { ngn: 25000,  usd: 18,  stripe: 'https://buy.stripe.com/9B6bJ10NAa54aiQ0mj4ZG08', paystack: null },
+  'mobility-monthly': { ngn: 80000,  usd: 59,  stripe: 'https://buy.stripe.com/9B6aEX1REelk76E5GD4ZG0b', paystack: null },
   /* 1-on-1 Virtual Coaching */
   /* One tier, from 150 dollars or 210,000 naira a month. Both rails are new:
      the old 94 and 181 dollar links are deactivated on Stripe, since a price

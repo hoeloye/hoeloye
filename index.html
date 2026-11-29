@@ -812,6 +812,20 @@ body::before{
 .freebar h3 em{font-style:italic;color:var(--cream)}
 .freebar p{font-size:.82rem;line-height:1.95;color:rgba(240,237,232,.42);max-width:52ch}
 
+/* ── PRO TIP ── */
+.protip{background:var(--deep);padding:4.5rem 5rem;border-bottom:1px solid var(--line)}
+.protip-in{max-width:72rem;margin:0 auto}
+.protip-k{font-size:.58rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mist);
+  opacity:.7;margin-bottom:1.4rem}
+.protip-k span{opacity:.55}
+.protip blockquote{font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(1.35rem,2.9vw,2rem);line-height:1.45;letter-spacing:-.01em;
+  max-width:46ch;color:var(--white)}
+.protip-foot{margin-top:1.6rem;font-size:.75rem;color:rgba(240,237,232,.33)}
+.protip-foot a{color:var(--cream);text-decoration:none;
+  border-bottom:1px solid rgba(232,189,189,.3)}
+@media(max-width:760px){.protip{padding:3.5rem 1.5rem}}
+
 /* ── OFFERS (coaching / mobility) ── */
 .offers{background:var(--black)}
 .offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:3rem}
@@ -1028,6 +1042,16 @@ body::before{
   </div>
 </section>
 
+<!-- PRO TIP -->
+<section class="protip reveal">
+  <div class="protip-in">
+    <p class="protip-k">Pro tip <span id="protip-when"></span></p>
+    <blockquote id="protip-text">Loading&hellip;</blockquote>
+    <p class="protip-foot">A new one four times a day. The
+      <a href="/exercises/">movement library</a> has the rest, free.</p>
+  </div>
+</section>
+
 <!-- TRANSFORMATION -->
 <section class="section transform reveal" id="transformation">
   <p class="section-label">Proof</p>
@@ -1150,12 +1174,9 @@ body::before{
 <!-- NEWSLETTER -->
 <section class="newsletter reveal">
   <div class="newsletter-inner">
-    <p class="newsletter-eyebrow">Free</p>
-    <h2 class="newsletter-heading">Your first session,<br><em>on the house.</em></h2>
-    <p class="newsletter-body">The warm-up, the whole of Day 1 written three ways with the cues
-    that decide each rep, the ten minutes of stretching after it, and how to work out what you
-    should be eating. Sixteen pages, lifted straight out of the programme rather than written
-    around it.</p>
+    <p class="newsletter-eyebrow">Free sample</p>
+    <h2 class="newsletter-heading">Day one of the book,<br><em>on me.</em></h2>
+    <p class="newsletter-body">Sixteen pages lifted straight out of the programme: the warm-up, the whole of day one written three ways with the cues that decide each rep, the ten minutes of stretching after it, and how to work out what you should be eating. It is the book, not a session with me.</p>
     <form id="newsletter-form" class="newsletter-form" onsubmit="submitNewsletter(event)" novalidate>
       <input type="email" id="nl-email" name="email" class="newsletter-input" placeholder="you@example.com" required>
       <input type="hidden" name="form_type" value="Start Here download">
@@ -1279,6 +1300,53 @@ function openFromHash(){
 }
 window.addEventListener('hashchange', openFromHash);
 document.addEventListener('DOMContentLoaded', function(){ renderPrices(); openFromHash(); });
+
+/* ── PRO TIP ──
+   One tip per six-hour window, picked from the clock rather than at random.
+   Two reasons it is not Math.random(): everyone looking at the site in the
+   same window sees the same tip, so it is something to talk about rather than
+   noise, and a refresh cannot reshuffle it, which is what makes it read as
+   editorial rather than a slot machine.
+
+   Sixteen tips, four a day, so the cycle is four days long and nobody opening
+   the site twice in a week sees the same line twice. Add to the array and the
+   cycle simply gets longer; nothing else needs changing. */
+const PRO_TIPS = [
+  'Warm up until you are warm, not until the clock says so. Two sets of the first movement at half the weight beats ten minutes on a bike.',
+  'If you cannot control the weight on the way down, it is not your weight yet.',
+  'Add reps before you add plates. A set of eight that was six last week is progress you can feel.',
+  'Protein is the one number worth being stubborn about. Hit it on the days you train badly too.',
+  'Soreness is not a scoreboard. The session that leaves you able to train tomorrow is the better one.',
+  'Log the set before you leave the rack. What you remember on the way home is already wrong.',
+  'If your lower back finishes your overhead press, the problem is usually your ribs, not your shoulders.',
+  'Sleep is the cheapest supplement you will never buy.',
+  'Train the thing you avoid. It is usually the thing holding everything else back.',
+  'A deep squat starts at the ankle. If your heels lift, no amount of hip stretching will fix it.',
+  'Eat the same breakfast on training days. One less decision is one less reason to skip.',
+  'Rest between sets is part of the set. Cutting it short does not make you fitter, it makes you weaker.',
+  'The week you want to quit is usually week three. Nothing has gone wrong. That is just where novelty runs out.',
+  'Weigh yourself at the same time in the same state, or do not weigh yourself at all.',
+  'Pain in a joint means stop. Burning in a muscle means carry on. Learn the difference early.',
+  'Your first set should feel easy. If it does not, your working weight is wrong.',
+];
+const TIP_WINDOW_MS = 6 * 60 * 60 * 1000;
+function renderProTip(){
+  const text = document.getElementById('protip-text');
+  if(!text) return;
+  const slot = Math.floor(Date.now() / TIP_WINDOW_MS);
+  text.textContent = PRO_TIPS[((slot % PRO_TIPS.length) + PRO_TIPS.length) % PRO_TIPS.length];
+  const when = document.getElementById('protip-when');
+  if(when){
+    const left  = (slot + 1) * TIP_WINDOW_MS - Date.now();
+    const hours = Math.floor(left / 3600000);
+    const mins  = Math.max(1, Math.round((left % 3600000) / 60000));
+    when.textContent = '· next in ' + (hours >= 1 ? hours + 'h' : mins + 'm');
+  }
+}
+renderProTip();
+/* A phone left on the page overnight should cross the boundary on its own
+   rather than show yesterday's tip until someone reloads. */
+setInterval(renderProTip, 60000);
 
 /* ── NEWSLETTER ── */
 async function submitNewsletter(e){

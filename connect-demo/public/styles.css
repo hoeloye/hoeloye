@@ -1,0 +1,50 @@
+/* Palette and type lifted from astrobodyshop.fit so the demo looks like it
+   belongs to the same product. Rose gold accent on forest green. */
+:root{
+  --black:#060f0a; --deep:#0d1f18; --base:#183029;
+  --rose:#E8BDBD; --rose-deep:#D9999F; --mist:#7a9e8e; --white:#f0ede8;
+  --line:rgba(240,237,232,.08);
+  --metal:linear-gradient(100deg,#B37972 0%,#CF9493 11%,#FCD8E1 25%,#E8B1B6 37%,
+                          #C78C8A 49%,#F5C6CE 64%,#EBB8BC 78%,#B37972 100%);
+  --ok:#7fd1a8; --warn:#e8c07a; --bad:#e58e8e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--black);color:var(--white);font-family:'Inter',system-ui,sans-serif;
+     font-weight:300;line-height:1.6;padding:3rem 1.5rem 5rem}
+.wrap{max-width:70rem;margin:0 auto}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;letter-spacing:-.01em;line-height:1.1}
+h1{font-size:clamp(2.2rem,5vw,3.2rem);margin-bottom:.4rem}
+h1 em{font-style:italic;background:var(--metal);-webkit-background-clip:text;background-clip:text;
+      color:transparent;-webkit-text-fill-color:transparent}
+h2{font-size:1.7rem;margin:0 0 1rem}
+.lede{color:rgba(240,237,232,.5);max-width:46rem;margin-bottom:2.5rem}
+.k{font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--mist);opacity:.75}
+nav{display:flex;gap:1.6rem;margin-bottom:2.5rem;border-bottom:1px solid var(--line);padding-bottom:1rem;flex-wrap:wrap}
+nav a{color:rgba(240,237,232,.55);text-decoration:none;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+nav a:hover,nav a.on{color:var(--rose)}
+.card{border:1px solid var(--line);background:var(--deep);padding:1.4rem 1.5rem;margin-bottom:1rem;border-radius:2px}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))}
+label{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mist);margin:.9rem 0 .35rem}
+input,textarea,select{width:100%;padding:.7rem .8rem;background:var(--black);color:var(--white);
+  border:1px solid var(--line);font-family:inherit;font-size:.9rem;font-weight:300;border-radius:2px}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--rose-deep)}
+button,.btn{display:inline-block;margin-top:1.1rem;padding:.7rem 1.4rem;font-family:'Inter',sans-serif;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;border-radius:2px;
+  color:var(--rose);background:none;border:1px solid rgba(232,189,189,.35);text-decoration:none;
+  transition:background .25s,color .25s}
+button:hover,.btn:hover{background:var(--metal);background-size:230% 100%;color:var(--black);border-color:transparent}
+button.ghost{color:rgba(240,237,232,.5);border-color:var(--line)}
+.price{font-family:'Cormorant Garamond',serif;font-size:1.9rem;background:var(--metal);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pill{display:inline-block;font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;
+  padding:.25rem .6rem;border:1px solid currentColor;border-radius:99px}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.muted{color:rgba(240,237,232,.4);font-size:.8rem}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.78rem;color:var(--mist);word-break:break-all}
+.note{border-left:1px solid var(--line);padding:.4rem 0 .4rem 1rem;color:rgba(240,237,232,.42);font-size:.8rem;margin:1.2rem 0}
+.err{border:1px solid rgba(229,142,142,.4);background:rgba(229,142,142,.07);color:#f0c4c4;
+     padding:1rem 1.2rem;margin-bottom:1.5rem;border-radius:2px;font-size:.85rem}
+.err code{color:#f0c4c4}
+ul{list-style:none} li{padding:.2rem 0;font-size:.85rem;color:rgba(240,237,232,.6)}
+li::before{content:'—';color:var(--rose-deep);opacity:.5;margin-right:.6rem}

@@ -1,0 +1,18 @@
+{
+  "name": "astro-bodyshop-connect-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sample Stripe Connect integration: onboarding, product creation, and a storefront taking destination charges.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "dotenv": "16.4.7",
+    "express": "4.21.2",
+    "stripe": "23.2.0"
+  },
+  "engines": { "node": ">=20" }
+}

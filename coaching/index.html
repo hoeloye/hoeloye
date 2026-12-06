@@ -791,6 +791,12 @@ body::before{
   font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;
   color:rgba(232,189,189,.75);transition:color .3s}
 .buy-quiz:hover{color:var(--cream)}
+.voice{border-left:1px solid rgba(232,189,189,.28);padding:.2rem 0 .2rem 1.5rem;
+  max-width:46ch;margin:3.2rem 0 0}
+.voice blockquote{font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(1.25rem,2.5vw,1.7rem);line-height:1.45;letter-spacing:-.01em;color:var(--white)}
+.voice figcaption{margin-top:.9rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mist);opacity:.75}
 .prog-after{margin-top:3.5rem;border-left:1px solid var(--line);padding:.2rem 0 .2rem 1.2rem;
   font-size:.74rem;line-height:1.9;color:rgba(240,237,232,.33);max-width:44rem}
 .prog-after strong{color:rgba(240,237,232,.6);font-weight:400}
@@ -924,7 +930,13 @@ html{cursor:auto} body{cursor:auto} #cursor{display:none}
           <li><i>&mdash;</i><span><b>Anywhere in the world</b>I am in Lagos. I schedule calls around your timezone.</span></li>
         </ul>
       </div>
-      <p class="prog-after">If you want the structure without the calls,
+      <figure class="voice">
+      <blockquote>&ldquo;How does switching programs work? I&rsquo;m now considering the 1 on 1
+      coaching. Should I finish this one first?&rdquo;</blockquote>
+      <figcaption>Kendall, two weeks into Recomposition &middot; November 2026</figcaption>
+    </figure>
+
+    <p class="prog-after">If you want the structure without the calls,
         <a href="/recomposition/">Recomposition</a> is eight weeks of it for
         <span data-price="program-recomp">&#8358;50,000</span>, with a check-in every Sunday.</p>
     </div>

@@ -812,6 +812,20 @@ body::before{
 .freebar h3 em{font-style:italic;color:var(--cream)}
 .freebar p{font-size:.82rem;line-height:1.95;color:rgba(240,237,232,.42);max-width:52ch}
 
+/* ── CLIENT VOICES ──
+   Real messages, set as type rather than pasted in as a screenshot. A
+   screenshot would publish a private chat and a face; the words do the work
+   without either. */
+.voices{background:var(--black);padding:5.5rem 5rem;border-bottom:1px solid var(--line)}
+.voices-in{max-width:72rem;margin:0 auto}
+.voice{border-left:1px solid rgba(232,189,189,.28);padding:.2rem 0 .2rem 1.6rem;
+  max-width:46ch;margin-top:2.1rem}
+.voice blockquote{font-family:'Cormorant Garamond',serif;font-weight:300;
+  font-size:clamp(1.3rem,2.7vw,1.85rem);line-height:1.45;letter-spacing:-.01em;color:var(--white)}
+.voice figcaption{margin-top:.9rem;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--mist);opacity:.75}
+@media(max-width:760px){.voices{padding:3.5rem 1.5rem}}
+
 /* ── PRO TIP ── */
 .protip{background:var(--deep);padding:4.5rem 5rem;border-bottom:1px solid var(--line)}
 .protip-in{max-width:72rem;margin:0 auto}
@@ -1072,6 +1086,17 @@ body::before{
   <p class="transform-note">This is my own transformation, not a client result. It took me seven years of consistent training, and what it takes you depends on your genetics, your consistency, your nutrition, your sleep and where you start from.</p>
 </section>
 
+
+<!-- CLIENT VOICES -->
+<section class="voices reveal">
+  <div class="voices-in">
+    <p class="section-label">In their words</p>
+    <figure class="voice">
+      <blockquote>&ldquo;Thank you man! Your advice was helpful!&rdquo;</blockquote>
+      <figcaption>Kendall &middot; Recomposition &middot; November 2026</figcaption>
+    </figure>
+  </div>
+</section>
 
 <!-- ABOUT -->
 <section class="section about" id="about">

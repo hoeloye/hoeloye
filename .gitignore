@@ -1,3 +1,4 @@
 connect-demo/node_modules/
 connect-demo/.env
 connect-demo/data/users.json
+scripts/.fonts/

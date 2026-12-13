@@ -63,7 +63,7 @@ PRODUCTS = {
         "meta": [
             "EIGHT WEEKS · FIVE DAYS A WEEK",
             "GYM, HOME OR JOINT-FRIENDLY",
-            "NUTRITION, STRETCHING, AND UP TO 10 MINUTES WITH ME EVERY SUNDAY",
+            "NUTRITION, STRETCHING, AND A CHECK-IN EVERY SUNDAY",
         ],
         "url": "ASTROBODYSHOP.FIT/RECOMPOSITION",
         "photo": "about.jpg",
